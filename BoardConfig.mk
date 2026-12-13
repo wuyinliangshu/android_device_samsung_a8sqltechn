@@ -85,3 +85,14 @@ TW_EXTRA_LANGUAGES := true
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
+
+# The stock kernel alone is ~18.3 MB and the whole recovery partition is
+# 30,298,640 bytes, so the ramdisk must stay under ~12 MB. Drop the optional
+# extras that are not needed for flashing.
+TW_EXCLUDE_NANO := true
+TW_EXCLUDE_BASH := true
+TW_EXCLUDE_TZDATA := true
+TW_EXCLUDE_TWRPAPP := true
+TW_EXCLUDE_MTP := true
+TW_EXCLUDE_ENCRYPTED_BACKUPS := true
+TW_NO_EXFAT := true
