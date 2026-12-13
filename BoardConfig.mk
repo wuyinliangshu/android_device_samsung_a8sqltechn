@@ -54,9 +54,13 @@ TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
 endif
 
 # Partitions
+# Sizes from the A8SQLTE_CHN_HK.pit inside the stock CSC package
+# (blocks are 4096 bytes, as confirmed by NON-HLOS/modem/dtbo sizes):
+#   BOOT     start 92683   blocks 16384 = 67,108,864
+#   RECOVERY start 109067  blocks 17661 = 72,339,456
 BOARD_FLASH_BLOCK_SIZE := 262144 # (BOARD_KERNEL_PAGESIZE * 64)
-BOARD_BOOTIMAGE_PARTITION_SIZE := 30298640
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 30298640
+BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 72339456
 BOARD_HAS_LARGE_FILESYSTEM := true
 BOARD_SYSTEMIMAGE_PARTITION_TYPE := ext4
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := ext4
@@ -85,14 +89,3 @@ TW_EXTRA_LANGUAGES := true
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_USE_TOOLBOX := true
-
-# The stock kernel alone is ~18.3 MB and the whole recovery partition is
-# 30,298,640 bytes, so the ramdisk must stay under ~12 MB. Drop the optional
-# extras that are not needed for flashing.
-TW_EXCLUDE_NANO := true
-TW_EXCLUDE_BASH := true
-TW_EXCLUDE_TZDATA := true
-TW_EXCLUDE_TWRPAPP := true
-TW_EXCLUDE_MTP := true
-TW_EXCLUDE_ENCRYPTED_BACKUPS := true
-TW_NO_EXFAT := true
